@@ -17,6 +17,12 @@ export const categoryIcon: Record<string, IconName> = {
   charts: 'chart-bar',
   '3d': 'orbit',
   motion: 'sparkles',
+  buttons: 'mouse',
+  fields: 'edit',
+  widgets: 'grid',
+  cards: 'bell',
+  frames: 'desktop',
+  backgrounds: 'image',
 };
 
 export interface NavItem {
@@ -29,7 +35,7 @@ export interface NavItem {
 export function mainNav(lang: Lang, base: string): NavItem[] {
   const ar = lang === 'ar';
   return [
-    { href: `${base}/components/`, label: ar ? 'المكونات' : 'Components', match: `${base}/components/` },
+    { href: ar ? `${base}/ar/components/` : `${base}/components/`, label: ar ? 'المكونات' : 'Components', match: ar ? `${base}/ar/components/` : `${base}/components/` },
     { href: ar ? `${base}/ar/packages/` : `${base}/packages/`, label: ar ? 'الحزم' : 'Packages' },
     { href: `${base}/themes/`, label: ar ? 'الثيمات' : 'Themes' },
     { href: `${base}/accessibility/`, label: ar ? 'إمكانية الوصول' : 'Accessibility', match: `${base}/accessibility` },

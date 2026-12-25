@@ -67,6 +67,8 @@ main:focus { outline: none; }
 .section--alt { background: var(--pl-canvas); border-block: 1px solid var(--pl-border-subtle); }
 .section-head { max-width: 46rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 .section-head .lead { margin-bottom: 0; }
+.film { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 1px solid var(--pl-border); border-radius: var(--pl-radius-xl, 1.25rem); background: var(--pl-surface-muted); box-shadow: var(--pl-shadow-lg); }
+.film-note { margin: 0.75rem 0 0; color: var(--pl-text-muted); font-size: var(--pl-text-sm); }
 .section-cta { margin: 2rem 0 0; }
 .section-cta .pl-btn,
 .hero__actions .pl-btn,
@@ -129,6 +131,10 @@ h3 { font-size: 1.125rem; letter-spacing: -0.01em; }
   background-size: 16px 16px;
 }
 .demo--stack { flex-direction: column; align-items: stretch; }
+/* Cards of different heights line up at the top. */
+.demo:is([data-demo='notificationbanner'], [data-demo='profilecard'], [data-demo='notepadcard'], [data-demo='otpcard'], [data-demo='devicestatus'], [data-demo='ticketframe']) { align-items: flex-start; }
+.demo[data-demo='dropdown'] { align-items: flex-end; }
+.demo:is([data-demo='polaroidframe'], [data-demo='watchframe']) { gap: 2rem; }
 .demo > .pl-field { min-width: min(14rem, 100%); flex: 1; }
 .code-tabs { margin-top: 0.5rem; }
 .code-tabs .pl-tabs__panel { padding: 0; }

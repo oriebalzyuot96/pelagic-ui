@@ -66,6 +66,11 @@ const T = ar
         ['24', 'رسماً توضيحياً'],
       ],
       numbersTitle: 'بيلاجيك UI بالأرقام',
+      filmEyebrow: 'فيديو',
+      filmTitle: 'المكونات الجديدة وهي تعمل',
+      filmLead: '٧٣ مكوّن React جديداً، مسجّلة من المكتبة نفسها: أزرار ونماذج وأدوات صغيرة وبطاقات وخلفيات، بالعربية والإنجليزية وبعدة ثيمات.',
+      filmNote: 'الصوت موسيقى فقط، وكل النص ظاهر على الشاشة.',
+      filmLabel: 'فيديو قصير لمكونات Pelagic UI الجديدة',
       whyEyebrow: 'لماذا بيلاجيك',
       whyTitle: 'افتراضات بمستوى كبار المطوّرين، بلا إعداد',
       themesT: 'ثيمات بسمة واحدة',
@@ -124,6 +129,11 @@ const T = ar
         ['24', 'illustrations'],
       ],
       numbersTitle: 'Pelagic UI in numbers',
+      filmEyebrow: 'Film',
+      filmTitle: 'See the new components at work',
+      filmLead: '73 new React components, recorded from the library itself: buttons, forms, widgets, cards and backgrounds, in English and Arabic and in several themes.',
+      filmNote: 'The sound is music only. All text is on screen.',
+      filmLabel: 'Short film of the new Pelagic UI components',
       whyEyebrow: 'Why Pelagic',
       whyTitle: 'Senior-grade defaults, zero setup',
       themesT: 'Themes are one attribute',
@@ -264,6 +274,20 @@ const wave = (y: number, a: number) => {
   </div>
 </section>
 
+<section class="section" id="film" aria-labelledby="film-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">{T.filmEyebrow}</p>
+      <h2 id="film-title">{T.filmTitle}</h2>
+      <p class="lead">{T.filmLead}</p>
+    </div>
+    <video class="film" controls playsinline preload="none" poster={`${base}/media/pelagic-ui-film.jpg`} width="1280" height="720" aria-label={T.filmLabel} aria-describedby="film-note">
+      <source src={`${base}/media/pelagic-ui-film.mp4`} type="video/mp4" />
+    </video>
+    <p id="film-note" class="film-note">{T.filmNote}</p>
+  </div>
+</section>
+
 <section class="section" aria-labelledby="why-title">
   <div class="container">
     <div class="section-head" data-reveal>
@@ -380,16 +404,16 @@ const wave = (y: number, a: number) => {
     </div>
     <div class="inside-grid">
       {categories.map((c) => (
-        <a class="inside-card" href={`${base}/components/${c.slug}/`} data-spotlight>
+        <a class="inside-card" href={`${base}${locale === 'ar' && c.ar ? '/ar' : ''}/components/${c.slug}/`} data-spotlight>
           <span class="inside-card__icon"><Icon name={categoryIcon[c.slug] ?? 'grid'} size={22} variant="duotone" /></span>
-          <strong>{c.h1}</strong>
+          <strong>{(locale === 'ar' && c.ar ? c.ar : c).h1}</strong>
           <span class="inside-card__count">{c.entries.length} {T.componentsWord}</span>
           <span class="inside-card__list" dir="ltr">{c.entries.slice(0, 4).map((e) => e.name).join(' · ')}</span>
         </a>
       ))}
     </div>
     <p class="section-cta">
-      <a class="pl-btn pl-btn--secondary" href={`${base}/components/`}>{T.catAll}<Icon name="arrow-right" size={16} flipRtl /></a>
+      <a class="pl-btn pl-btn--secondary" href={`${base}${locale === 'ar' ? '/ar' : ''}/components/`}>{T.catAll}<Icon name="arrow-right" size={16} flipRtl /></a>
     </p>
   </div>
 </section>

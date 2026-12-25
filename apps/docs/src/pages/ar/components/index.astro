@@ -1,0 +1,52 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+import { arabicCategories, categories, documentedCount } from '../../../data/catalog';
+import { categoryIcon } from '../../../data/site';
+import Icon from '@pelagic-ui/icons/astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const count = arabicCategories.reduce((n, c) => n + c.entries.length, 0);
+const others = categories.filter((c) => !c.ar);
+---
+
+<DocsLayout
+  lang="ar"
+  alternate={{ en: '/components/', ar: '/ar/components/' }}
+  title="المكونات — مكونات Pelagic UI مع معاينات حية بالعربية"
+  description={`${count} مكوّناً من Pelagic UI مشروحة بالعربية مع معاينات حية: أزرار وحقول ونماذج جاهزة وويدجت وبطاقات وإشعارات وإطارات أجهزة وخلفيات متحركة.`}
+>
+  <h1>المكونات</h1>
+  <p class="lead">
+    {count} مكوّناً مشروحة بالعربية في {arabicCategories.length} فئات، من أصل {documentedCount} مكوّناً موثّقاً. لكل مكوّن معاينة حية بالعربية وخصائص ولوحة مفاتيح وكود جاهز للنسخ.
+  </p>
+
+  <div class="category-grid">
+    {
+      arabicCategories.map((c) => (
+        <section class="category-card" aria-labelledby={`cat-${c.slug}`}>
+          <h2 id={`cat-${c.slug}`}>
+            <a href={`${base}/ar/components/${c.slug}/`}>
+              <span class="category-card__icon"><Icon name={categoryIcon[c.slug] ?? 'grid'} size={20} variant="duotone" /></span> {c.ar!.h1}
+            </a>
+          </h2>
+          <p class="muted">{c.entries.length} مكوّناً</p>
+          <ul class="category-card__list">
+            {c.entries.map((e) => (
+              <li>
+                <a href={`${base}/ar/components/${c.slug}/#${e.id}`}><bdi>{e.name}</bdi></a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+
+  <section class="doc" aria-labelledby="h-others">
+    <h2 id="h-others">بقية المكونات</h2>
+    <p class="muted">هذه الفئات مشروحة بالإنجليزية حالياً، ومكوناتها تدعم العربية والاتجاه من اليمين.</p>
+    <ul class="category-card__list">
+      {others.map((c) => <li><a href={`${base}/components/${c.slug}/`} hreflang="en" lang="en" dir="ltr">{c.nav}</a></li>)}
+    </ul>
+  </section>
+</DocsLayout>

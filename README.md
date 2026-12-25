@@ -11,9 +11,9 @@ WCAG 2.2 AA · 27 themes + 10 color themes + your own brand colors · animated t
 
 [**Live docs & demos**](https://oriebalzyuot96.github.io/pelagic-ui/) · [Components](https://oriebalzyuot96.github.io/pelagic-ui/components/) · [Themes](https://oriebalzyuot96.github.io/pelagic-ui/themes/) · [Accessibility modes](https://oriebalzyuot96.github.io/pelagic-ui/accessibility-modes/) · [Space builder](https://oriebalzyuot96.github.io/pelagic-ui/space/) · [العربية](https://oriebalzyuot96.github.io/pelagic-ui/ar/)
 
-<a href="docs/media/pelagic-ui-demo.mp4"><img src="docs/media/pelagic-ui-teaser.gif" alt="Pelagic UI demo: switching themes, a live React app, advanced inputs, charts, motion, accessibility modes and the Space builder" width="760" /></a>
+<a href="https://oriebalzyuot96.github.io/pelagic-ui/#film"><img src="apps/docs/public/media/pelagic-ui-film.jpg" alt="Pelagic UI film: 73 new React components at work, in English and Arabic and in several themes" width="760" /></a>
 
-▶️ [Watch the full 75-second video](docs/media/pelagic-ui-demo.mp4)
+▶️ [Watch the film of the new components](https://oriebalzyuot96.github.io/pelagic-ui/#film) · [the longer tour, from when the library was called Orca UI](docs/media/pelagic-ui-demo.mp4)
 
 </div>
 
@@ -41,7 +41,7 @@ Framework packages (react, vue, @angular/*, svelte, astro, react-native, three) 
 
 | Package | Platform |
 |---|---|
-| `@pelagic-ui/react` | React 18 / 19 — the most complete set (180+ components and building blocks) |
+| `@pelagic-ui/react` | React 18 / 19 — the most complete set (216 documented components) |
 | `@pelagic-ui/vue` | Vue 3.4 and up |
 | `@pelagic-ui/angular` | Angular 20, 21 and 22 (standalone, signals, reactive forms) |
 | `@pelagic-ui/svelte` | Svelte 5 |

@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.3.0
+
+### 73 new React components, in English and Arabic
+- **Buttons & toggles (6):** GlossyButton, KeycapButton, CopyButton, QuantityStepper, SlideToConfirm, TactileSwitch.
+- **Fields & form blocks (13):** Dropdown, PhoneInput, SearchInput, RadioCards, CheckboxField, SwitchField, DateRangeCard,
+  LoginForm, SignupForm, ForgotPasswordForm, ContactForm, NewsletterForm, OtpCard.
+- **Widgets (19):** clocks, calendar tiles, compass, five sea-creature toggles, voice assistant, audio recorder, device,
+  location, connection, flight, ride, agenda and countdown.
+- **Cards & notifications (16):** NotificationBanner, ChatNotification, IncomingCall, NotificationCenter, SocialPost,
+  ProfileCard, RepoCard, ContributionGraph, ReceiptCard, JournalCard, NotepadCard, ResourceLinks, UserMenu, CommandBar,
+  AvatarStack, TextLoader.
+- **Frames & marks (10):** phone, tablet, laptop, watch, player and browser frames, TicketFrame, PolaroidFrame,
+  SelectionFrame, AnnotatedText.
+- **Animated backgrounds (9):** snowfall, blossom, meadow, koi pond, paper planes, ASCII, pixel fade, carbon spotlight, sunrise.
+  Moving scenes have a pause button, stop off screen and hold still under reduced motion.
+- `locale="ar"` switches built-in text, numbers and dates to Arabic; `labels` overrides any string.
+
+### Improved
+- Textarea: `showCount` with a spoken "characters left". InputOtp: `variant="underline"`. Dock: `active` and `showLabels`.
+- Password: `metLabel` / `notMetLabel`. Charts: `labels.chart` names the plot for screen readers.
+- Docs: Arabic component pages for the six new groups under `/ar/components/`.
+
 ## 0.2.0
 
 ### Themes

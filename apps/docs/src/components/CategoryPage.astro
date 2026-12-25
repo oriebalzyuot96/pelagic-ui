@@ -1,0 +1,99 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+import Icon from '@pelagic-ui/icons/astro';
+import ComponentDoc from './ComponentDoc.astro';
+import type { CategoryDoc } from '../data/docs/types';
+import FormsDemo from '../demos/forms';
+import AdvancedFormsDemo from '../demos/advanced-forms';
+import DataDemo from '../demos/data';
+import PanelsDemo from '../demos/panels';
+import OverlaysDemo from '../demos/overlays';
+import MenusDemo from '../demos/menus';
+import MediaDemo from '../demos/media';
+import FeedbackDemo from '../demos/feedback';
+import ChartsDemo from '../demos/charts';
+import Effects3DDemo from '../demos/effects3d';
+import ThreeDemo from '../demos/three';
+import MotionDemo from '../demos/motion';
+import ButtonsDemo from '../demos/buttons';
+import FieldsDemo from '../demos/fields';
+import WidgetsDemo from '../demos/widgets';
+import CardsDemo from '../demos/cards';
+import FramesDemo from '../demos/frames';
+import BackgroundsDemo from '../demos/backgrounds';
+
+interface Props {
+  lang?: 'en' | 'ar';
+  cat: CategoryDoc;
+  prev?: CategoryDoc;
+  next?: CategoryDoc;
+}
+
+const { lang = 'en', cat, prev, next } = Astro.props;
+const ar = lang === 'ar';
+/** Page text in this page's language. */
+const text = (c: CategoryDoc) => (ar && c.ar ? c.ar : c);
+const T = text(cat);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const reactOnly = cat.entries.filter((e) => Object.keys(e.code).length === 1 && e.code.react).length;
+const s = cat.slug;
+const root = ar ? `${base}/ar` : base;
+const alternate = cat.ar ? { en: `/components/${s}/`, ar: `/ar/components/${s}/` } : undefined;
+---
+
+<DocsLayout lang={lang} alternate={alternate} title={T.title} description={T.description} current={cat.slug} toc={cat.entries.map((e) => ({ id: e.id, name: e.name }))}>
+  <nav aria-label={ar ? 'مسار الصفحة' : 'Breadcrumb'}>
+    <ol class="pl-breadcrumb">
+      <li class="pl-breadcrumb__item"><a href={`${root}/`}>{ar ? 'الرئيسية' : 'Home'}</a></li>
+      <li class="pl-breadcrumb__item"><a href={`${root}/components/`}>{ar ? 'المكونات' : 'Components'}</a></li>
+      <li class="pl-breadcrumb__item"><span aria-current="page">{T.nav}</span></li>
+    </ol>
+  </nav>
+  <h1>{T.h1}</h1>
+  <p class="lead">{T.intro}</p>
+  {T.callout && <p class="callout" role="note"><Icon name="keyboard" size={18} /> <span>{T.callout}</span></p>}
+  {
+    ar ? (
+      <p class="muted">
+        في هذه الصفحة {cat.entries.length} مكوّناً. كل المعاينات حية: غيّر الثيم من الأعلى، أو اضغط <strong dir="ltr">RTL</strong> لترى المعاينة بالإنجليزية من اليسار.
+        هذه المكونات متوفرة لـ React حالياً، ونسخ Vue وSvelte وAngular قادمة.
+      </p>
+    ) : (
+      <p class="muted">
+        {cat.entries.length} components on this page. Every demo is live — change the theme in the header or flip a demo to right-to-left with its
+        <strong>RTL</strong> button.
+        {reactOnly > 0 && <> {reactOnly === cat.entries.length ? 'These components' : `${reactOnly} of them`} are React-only for now; Vue, Svelte and Angular versions are coming.</>}
+      </p>
+    )
+  }
+
+  {
+    cat.entries.map((entry) => (
+      <ComponentDoc entry={entry} lang={lang}>
+        {s === 'forms' && <FormsDemo id={entry.id} client:visible />}
+        {s === 'advanced-forms' && <AdvancedFormsDemo id={entry.id} client:visible />}
+        {s === 'data' && <DataDemo id={entry.id} client:visible />}
+        {s === 'panels' && <PanelsDemo id={entry.id} client:visible />}
+        {s === 'overlays' && <OverlaysDemo id={entry.id} client:visible />}
+        {s === 'menus' && <MenusDemo id={entry.id} client:visible />}
+        {s === 'media' && <MediaDemo id={entry.id} client:visible />}
+        {s === 'feedback' && <FeedbackDemo id={entry.id} client:visible />}
+        {s === 'charts' && <ChartsDemo id={entry.id} client:only="react" />}
+        {s === '3d' && entry.demo !== 'three' && <Effects3DDemo id={entry.id} client:visible />}
+        {s === '3d' && entry.demo === 'three' && <ThreeDemo id={entry.id} client:visible />}
+        {s === 'motion' && <MotionDemo id={entry.id} client:visible />}
+        {s === 'buttons' && <ButtonsDemo id={entry.id} lang={lang} client:visible />}
+        {s === 'fields' && <FieldsDemo id={entry.id} lang={lang} client:visible />}
+        {s === 'widgets' && <WidgetsDemo id={entry.id} lang={lang} client:visible />}
+        {s === 'cards' && <CardsDemo id={entry.id} lang={lang} client:visible />}
+        {s === 'frames' && <FramesDemo id={entry.id} lang={lang} client:visible />}
+        {s === 'backgrounds' && <BackgroundsDemo id={entry.id} lang={lang} client:visible />}
+      </ComponentDoc>
+    ))
+  }
+
+  <nav class="pager" aria-label={ar ? 'صفحات الفئات' : 'Category pages'}>
+    {prev ? <a class="pager__prev" href={`${root}/components/${prev.slug}/`}><span class="muted">{ar ? 'السابق' : 'Previous'}</span>{text(prev).h1}</a> : <span />}
+    {next && <a class="pager__next" href={`${root}/components/${next.slug}/`}><span class="muted">{ar ? 'التالي' : 'Next'}</span>{text(next).h1}</a>}
+  </nav>
+</DocsLayout>

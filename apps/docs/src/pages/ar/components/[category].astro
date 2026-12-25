@@ -1,0 +1,20 @@
+---
+import CategoryPage from '../../../components/CategoryPage.astro';
+import { arabicCategories } from '../../../data/catalog';
+import type { CategoryDoc } from '../../../data/docs/types';
+
+export function getStaticPaths() {
+  return arabicCategories.map((cat, i) => ({
+    params: { category: cat.slug },
+    props: { cat, prev: arabicCategories[i - 1], next: arabicCategories[i + 1] },
+  }));
+}
+
+interface Props {
+  cat: CategoryDoc;
+  prev?: CategoryDoc;
+  next?: CategoryDoc;
+}
+---
+
+<CategoryPage {...Astro.props} lang="ar" />

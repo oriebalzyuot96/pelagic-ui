@@ -1,6 +1,7 @@
 import {
   forwardRef,
   useId,
+  useState,
   type InputHTMLAttributes,
   type KeyboardEvent,
   type ReactNode,
@@ -46,15 +47,23 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   );
 });
 
-export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement>, FieldMetaProps {}
+export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement>, FieldMetaProps {
+  /** Live character count under the field ("12 / 200" with maxLength). */
+  showCount?: boolean;
+  /** Announced when 20 characters or fewer are left. "{n}" is the number. */
+  remainingLabel?: string;
+}
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
-  { label, hint, error, id, className, ...rest },
+  { label, hint, error, id, className, showCount = false, remainingLabel = '{n} characters left', onChange, ...rest },
   ref,
 ) {
   const autoId = useId();
   const inputId = id ?? autoId;
   const msg = fieldMessage(inputId, error, hint);
+  const [typed, setTyped] = useState(String(rest.defaultValue ?? '').length);
+  const length = rest.value !== undefined ? String(rest.value).length : typed;
+  const left = rest.maxLength === undefined ? Infinity : rest.maxLength - length;
   return (
     <div className={cx('pl-field', error && 'pl-field--error')}>
       {label && <label className="pl-label" htmlFor={inputId}>{label}</label>}
@@ -64,9 +73,23 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
         className={cx('pl-textarea', className)}
         aria-invalid={error ? true : undefined}
         aria-describedby={msg.describedBy}
+        onChange={(e) => {
+          setTyped(e.target.value.length);
+          onChange?.(e);
+        }}
         {...rest}
       />
-      {msg.node}
+      {showCount ? (
+        <div className="pl-textarea__foot">
+          {msg.node}
+          <span className="pl-textarea__count" data-low={left <= 20 || undefined} aria-hidden="true">
+            {rest.maxLength === undefined ? length : `${length} / ${rest.maxLength}`}
+          </span>
+          <span className="pl-sr-only" role="status">{left <= 20 ? remainingLabel.replace('{n}', String(left)) : ''}</span>
+        </div>
+      ) : (
+        msg.node
+      )}
     </div>
   );
 });

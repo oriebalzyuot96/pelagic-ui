@@ -1,34 +1,44 @@
-import { useEffect, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
 import { Switch } from '@pelagic-ui/react';
 
 /**
  * Wraps every live demo: a labelled surface with an LTR/RTL switch.
  * Switching direction remounts the demo so components that read `dir` on mount pick it up.
  */
-export function DemoFrame({ id, children, stack = false }: { id: string; children: ReactNode; stack?: boolean }) {
-  const [rtl, setRtl] = useState(false);
+export function DemoFrame({ id, children, stack = false, lang = 'en' }: { id: string; children: ReactNode; stack?: boolean; lang?: 'en' | 'ar' }) {
+  const [rtl, setRtl] = useState(lang === 'ar');
   return (
     <div className="demo-frame">
       <div className="demo-frame__bar">
-        <span className="demo-frame__live">Live demo</span>
+        <span className="demo-frame__live">{lang === 'ar' ? 'معاينة حية' : 'Live demo'}</span>
         <button type="button" className="demo-frame__dir" aria-pressed={rtl} onClick={() => setRtl((v) => !v)}>
           RTL
         </button>
       </div>
       <div key={rtl ? 'rtl' : 'ltr'} dir={rtl ? 'rtl' : 'ltr'} className={stack ? 'demo demo--stack' : 'demo'} data-demo={id}>
-        {children}
+        <DemoLang.Provider value={rtl ? 'ar' : 'en'}>{children}</DemoLang.Provider>
       </div>
     </div>
   );
 }
 
+/** Language of the demo's sample content: Arabic while the frame is right-to-left. */
+const DemoLang = createContext<'en' | 'ar'>('en');
+
+/** `t('Hello', 'مرحبا')` picks the sample text; `locale` goes to the component. */
+export function useT() {
+  const locale = useContext(DemoLang);
+  const t = <T,>(en: T, ar: T): T => (locale === 'ar' ? ar : en);
+  return { t, locale };
+}
+
 /** Builds a demo registry island: `<Demo id="x" />` renders the matching demo inside a DemoFrame. */
 export function createDemoIsland(demos: Record<string, ComponentType>, stacked: string[] = []) {
-  return function Demo({ id }: { id: string }) {
+  return function Demo({ id, lang }: { id: string; lang?: 'en' | 'ar' }) {
     const C = demos[id];
     if (!C) return <p className="muted">Demo coming soon.</p>;
     return (
-      <DemoFrame id={id} stack={stacked.includes(id)}>
+      <DemoFrame id={id} stack={stacked.includes(id)} lang={lang}>
         <C />
       </DemoFrame>
     );

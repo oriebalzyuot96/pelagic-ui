@@ -6,9 +6,10 @@ import { frameworks, type CodeSet } from '../data/snippets';
 interface Props {
   code: CodeSet;
   label: string;
+  lang?: 'en' | 'ar';
 }
 
-const { code, label } = Astro.props;
+const { code, label, lang = 'en' } = Astro.props;
 // Only show tabs for frameworks that actually ship this component.
 const available = frameworks.filter((f) => code[f.key]);
 const only = available.length === 1 ? available[0] : undefined;
@@ -19,7 +20,7 @@ const only = available.length === 1 ? available[0] : undefined;
     <div class="code-tabs code-tabs--single">
       <p class="code-tabs__label">
         <span class="pl-badge pl-badge--primary">{only.label}</span>
-        {only.key === 'react' && <span class="muted">Coming to Vue, Svelte and Angular.</span>}
+        {only.key === 'react' && <span class="muted">{lang === 'ar' ? 'قريباً في Vue وSvelte وAngular.' : 'Coming to Vue, Svelte and Angular.'}</span>}
       </p>
       <CodeBlock code={code[only.key]!} lang={only.lang} file={`${label} · ${only.label}`} lang_label={only.lang.toUpperCase()} />
     </div>

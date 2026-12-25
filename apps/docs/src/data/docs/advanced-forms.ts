@@ -160,6 +160,7 @@ export const advancedForms: CategoryDoc = {
         ['value / onChange / onComplete', 'string', 'The code; onComplete fires when every cell is filled.'],
         ['integerOnly', 'boolean', 'Digits only — opens the numeric keypad on phones.'],
         ['groups / separator', 'number[] / ReactNode', 'e.g. [3, 3] renders 123 – 456.'],
+        ['variant', "'boxed' | 'underline'", 'Cells as boxes (default) or as lines.'],
         ['mask / revealable', 'boolean', 'Hide characters, with a Show code toggle.'],
         ['error / success', 'string / boolean | string', 'Error shakes the cells (not with reduced motion); success turns them green.'],
         ['resendAfter / onResend', 'number / () => void', 'Countdown in seconds before Resend unlocks.'],

@@ -21,6 +21,12 @@
 - Feedback: swal-style alert dialogs, Toaster with toast() and promise toasts, 15 loader types, PageLoader, TopProgressBar, Skeleton presets
 - Charts (dependency-free SVG, keyboard navigable, data-table fallback): Bar, Line, Area, Pie, Donut, Scatter, Bubble, Radar, Sparkline, Gauge, Heatmap, Combo, Waterfall, plus primitives for custom charts
 - 3D: TiltCard, FlipCard, CubeCarousel, ParallaxLayers, Text3D; @pelagic-ui/three: Scene3D, Globe3D, ParticlesField, FloatingShapes, ModelViewer, Chart3D
+- Buttons & toggles (React): GlossyButton, KeycapButton, CopyButton, QuantityStepper, SlideToConfirm, TactileSwitch
+- Fields & form blocks (React): Dropdown, PhoneInput, SearchInput, RadioCards, CheckboxField, SwitchField, DateRangeCard, LoginForm, SignupForm, ForgotPasswordForm, ContactForm, NewsletterForm, OtpCard
+- Widgets (React): AnalogClock, DigitalClock, CalendarTile, StreakCalendar, Compass, BatteryBuddy, BluetoothBuddy, TorchBuddy, FocusBuddy, RecorderBuddy, VoiceAssistant, AudioRecorder, DeviceStatus, LocationCard, ConnectionToggle, FlightTracker, RideSummary, AgendaWidget, CountdownCard
+- Cards & notifications (React): NotificationBanner, ChatNotification, IncomingCall, NotificationCenter, SocialPost, ProfileCard, RepoCard, ContributionGraph, ReceiptCard, JournalCard, NotepadCard, ResourceLinks, UserMenu, CommandBar, AvatarStack, TextLoader
+- Frames & marks (React): PhoneFrame, TabletFrame, LaptopFrame, WatchFrame, PlayerFrame, BrowserFrame, TicketFrame, PolaroidFrame, SelectionFrame, AnnotatedText
+- Animated backgrounds (React): SnowfallBackground, BlossomBackground, MeadowBackground, KoiPondBackground, PaperPlanesBackground, AsciiBackground, PixelFadeBackground, CarbonSpotlight, SunriseBackground
 
 ## Theming
 Set attributes on <html> or any container: data-theme="light|dark|hc", data-accent="violet|teal|indigo|rose|amber|emerald|slate", data-shape="sharp|default|round". Defaults follow prefers-color-scheme and prefers-contrast. JS: applyTheme({ mode, accent, shape }).

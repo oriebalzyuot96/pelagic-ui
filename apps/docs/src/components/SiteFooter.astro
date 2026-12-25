@@ -22,7 +22,7 @@ const columns = [
     title: ar ? 'المنتج' : 'Product',
     links: [
       { href: ar ? `${base}/ar/` : `${base}/`, label: ar ? 'الرئيسية' : 'Home' },
-      { href: `${base}/components/`, label: ar ? 'المكونات' : 'Components' },
+      { href: `${base}${ar ? '/ar' : ''}/components/`, label: ar ? 'المكونات' : 'Components' },
       { href: pk, label: ar ? 'الحزم' : 'Packages' },
       { href: `${base}/themes/`, label: ar ? 'الثيمات' : 'Themes' },
       { href: `${base}/space/`, label: ar ? 'بيلاجيك سبيس' : 'Pelagic Space' },
@@ -97,7 +97,7 @@ const columns = [
       <ul>
         {categories.map((c) => (
           <li>
-            <a href={`${base}/components/${c.slug}/`}><Icon name={categoryIcon[c.slug] ?? 'grid'} size={15} />{c.h1}</a>
+            <a href={`${base}${ar && c.ar ? '/ar' : ''}/components/${c.slug}/`}><Icon name={categoryIcon[c.slug] ?? 'grid'} size={15} />{(ar && c.ar ? c.ar : c).h1}</a>
           </li>
         ))}
       </ul>

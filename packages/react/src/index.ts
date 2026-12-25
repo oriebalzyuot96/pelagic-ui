@@ -20,3 +20,11 @@ export * from './components/accessibility';
 export * from './components/motion';
 export * from './components/wizard';
 export * from './components/sound';
+// Buttons, fields, form blocks, widgets, cards, frames and backgrounds
+export * from './components/buttons';
+export * from './components/fields';
+export * from './components/form-blocks';
+export * from './components/widgets';
+export * from './components/cards';
+export * from './components/frames';
+export * from './components/backgrounds';

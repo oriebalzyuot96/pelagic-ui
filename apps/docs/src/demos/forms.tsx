@@ -49,7 +49,7 @@ function TextareaDemo() {
   const [brief, setBrief] = useState('');
   return (
     <>
-      <Textarea label="Project brief" rows={3} value={brief} placeholder="What are you building?" onChange={(e) => setBrief(e.target.value)} hint={`${brief.length}/280 characters`} maxLength={280} />
+      <Textarea label="Project brief" rows={3} value={brief} placeholder="What are you building?" onChange={(e) => setBrief(e.target.value)} showCount maxLength={280} />
     </>
   );
 }

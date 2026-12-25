@@ -14,6 +14,7 @@ import {
   type MenuHandle,
   type MenuItem,
 } from '@pelagic-ui/react';
+import { HomeIcon, SearchIcon, UserIcon } from '@pelagic-ui/icons/react';
 import { ClientOnly, createDemoIsland, Output } from './shared';
 
 /** Each demo logs the last command so the menus visibly do something. */
@@ -161,6 +162,7 @@ function PanelMenuDemo() {
 
 function DockDemo() {
   const { last, cmd } = useLast();
+  const [page, setPage] = useState('home');
   return (
     <div className="demo-col" style={{ alignItems: 'center', justifyItems: 'center' }}>
       <Dock
@@ -172,6 +174,16 @@ function DockDemo() {
           { label: 'Music', icon: '🎵', command: cmd('Music') },
           { label: 'Photos', icon: '🖼️', command: cmd('Photos') },
           { label: 'Settings', icon: '⚙️', command: cmd('Settings') },
+        ]}
+      />
+      <Dock
+        aria-label="Sections"
+        showLabels
+        active={page}
+        model={[
+          { key: 'home', label: 'Home', icon: <HomeIcon size={20} />, command: () => setPage('home') },
+          { key: 'search', label: 'Search', icon: <SearchIcon size={20} />, command: () => setPage('search') },
+          { key: 'profile', label: 'Profile', icon: <UserIcon size={20} />, command: () => setPage('profile') },
         ]}
       />
       <Output label="Launched">{last}</Output>

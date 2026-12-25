@@ -1431,23 +1431,28 @@ export interface DockProps {
   position?: 'bottom' | 'top' | 'start' | 'end';
   /** Enlarge the hovered/focused icon and its neighbours. Ignored under prefers-reduced-motion. */
   magnification?: boolean;
+  /** Key (or label) of the current app: marked with a dot and aria-current. */
+  active?: string;
+  /** Show each label under its icon instead of in a tooltip. */
+  showLabels?: boolean;
   'aria-label'?: string;
   className?: string;
 }
 
-export function Dock({ model, position = 'bottom', magnification = true, 'aria-label': ariaLabel = 'Dock', className }: DockProps) {
+export function Dock({ model, position = 'bottom', magnification = true, active, showLabels = false, 'aria-label': ariaLabel = 'Dock', className }: DockProps) {
   return (
-    <nav aria-label={ariaLabel} className={cx('pl-dock', `pl-dock--${position}`, magnification && 'pl-dock--magnify', className)}>
+    <nav aria-label={ariaLabel} className={cx('pl-dock', `pl-dock--${position}`, magnification && 'pl-dock--magnify', showLabels && 'pl-dock--labels', className)}>
       <ul className="pl-dock__list">
         {model
           .filter((item) => !item.separator)
           .map((item, i) => {
+            const current = active !== undefined && active === (item.key ?? item.label) ? true : undefined;
             const inner = (
               <>
                 <span className="pl-dock__icon" aria-hidden="true">
                   {item.icon}
                 </span>
-                <span className="pl-dock__tooltip" aria-hidden="true">
+                <span className={showLabels ? 'pl-dock__label' : 'pl-dock__tooltip'} aria-hidden="true">
                   {item.label}
                 </span>
               </>
@@ -1462,11 +1467,11 @@ export function Dock({ model, position = 'bottom', magnification = true, 'aria-l
             return (
               <li key={item.key ?? i} className="pl-dock__item">
                 {item.url && !item.disabled ? (
-                  <a className="pl-dock__action" href={item.url} target={item.target} aria-label={item.label} onClick={onClick}>
+                  <a className="pl-dock__action" aria-current={current} href={item.url} target={item.target} aria-label={item.label} onClick={onClick}>
                     {inner}
                   </a>
                 ) : (
-                  <button type="button" className="pl-dock__action" aria-label={item.label} disabled={item.disabled} onClick={onClick}>
+                  <button type="button" className="pl-dock__action" aria-current={current} aria-label={item.label} disabled={item.disabled} onClick={onClick}>
                     {inner}
                   </button>
                 )}

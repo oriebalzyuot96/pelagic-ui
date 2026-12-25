@@ -1,7 +1,7 @@
 ---
 import Base from './Base.astro';
 import Icon from '@pelagic-ui/icons/astro';
-import { categories, documentedCount } from '../data/catalog';
+import { arabicCategories, categories as allCategories, documentedCount } from '../data/catalog';
 import { categoryIcon } from '../data/site';
 
 interface Props {
@@ -11,43 +11,50 @@ interface Props {
   current?: string;
   /** In-page links for the current page. */
   toc?: { id: string; name: string }[];
+  lang?: 'en' | 'ar';
+  /** The same page in the other language, when there is one. */
+  alternate?: { en?: string; ar?: string };
 }
 
-const { title, description, current, toc = [] } = Astro.props;
+const { title, description, current, toc = [], lang = 'en', alternate } = Astro.props;
+const ar = lang === 'ar';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const root = ar ? `${base}/ar` : base;
+const categories = ar ? arabicCategories : allCategories;
+const total = ar ? arabicCategories.reduce((n, c) => n + c.entries.length, 0) : documentedCount;
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} lang={lang} alternate={alternate}>
   <div class="container doc-layout">
     <aside class="docs-sidebar">
       <button type="button" class="sidebar-search" data-palette-open aria-haspopup="dialog">
         <Icon name="search" size={16} />
-        <span>Find a component</span>
+        <span>{ar ? 'ابحث عن مكوّن' : 'Find a component'}</span>
         <kbd aria-hidden="true" data-kbd-mod>Ctrl K</kbd>
       </button>
-      <nav aria-label="Component categories">
+      <nav aria-label={ar ? 'فئات المكونات' : 'Component categories'}>
         <p class="docs-sidebar__label" id="sidebar-cats">
-          Components <span class="docs-sidebar__total">{documentedCount}</span>
+          {ar ? 'المكونات' : 'Components'} <span class="docs-sidebar__total">{total}</span>
         </p>
         <ul class="docs-sidebar__cats" aria-labelledby="sidebar-cats">
           <li>
-            <a href={`${base}/components/`} aria-current={current ? undefined : 'page'}>
+            <a href={`${root}/components/`} aria-current={current ? undefined : 'page'}>
               <span class="docs-sidebar__icon"><Icon name="grid" size={16} /></span>
-              Overview
+              {ar ? 'نظرة عامة' : 'Overview'}
             </a>
           </li>
           {
             categories.map((c) => (
               <li>
-                <a href={`${base}/components/${c.slug}/`} aria-current={c.slug === current ? 'page' : undefined}>
+                <a href={`${root}/components/${c.slug}/`} aria-current={c.slug === current ? 'page' : undefined}>
                   <span class="docs-sidebar__icon">
                     <Icon name={categoryIcon[c.slug] ?? 'grid'} size={16} />
                   </span>
-                  {c.nav}
+                  {ar && c.ar ? c.ar.nav : c.nav}
                   <span class="docs-sidebar__count">
                     <span class="pl-sr-only">(</span>
                     {c.entries.length}
-                    <span class="pl-sr-only"> components)</span>
+                    <span class="pl-sr-only">{ar ? ' مكوّناً)' : ' components)'}</span>
                   </span>
                 </a>
               </li>
@@ -58,8 +65,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       {
         toc.length > 0 && (
           <details class="docs-sidebar__toc" open data-toc>
-            <summary>On this page</summary>
-            <nav aria-label="On this page">
+            <summary>{ar ? 'في هذه الصفحة' : 'On this page'}</summary>
+            <nav aria-label={ar ? 'في هذه الصفحة' : 'On this page'}>
               <ul>
                 {toc.map((t) => (
                   <li>

@@ -190,6 +190,7 @@ function InputOtpDemo() {
         }}
       />
       <InputOtp label="Card PIN" length={4} integerOnly mask revealable defaultValue="27" />
+      <InputOtp label="Table code" length={4} integerOnly variant="underline" />
     </div>
   );
 }

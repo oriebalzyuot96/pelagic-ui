@@ -11,8 +11,17 @@ import { feedback } from './docs/feedback';
 import { charts } from './docs/charts';
 import { threeD } from './docs/three-d';
 import { motion } from './docs/motion';
+import { buttons } from './docs/buttons';
+import { fields } from './docs/fields';
+import { widgets } from './docs/widgets';
+import { cards } from './docs/cards';
+import { frames } from './docs/frames';
+import { backgrounds } from './docs/backgrounds';
 
-export const categories: CategoryDoc[] = [forms, advancedForms, data, panels, overlays, menus, media, feedback, charts, threeD, motion];
+export const categories: CategoryDoc[] = [forms, advancedForms, data, panels, overlays, menus, media, feedback, charts, threeD, motion, buttons, fields, widgets, cards, frames, backgrounds];
+
+/** Categories that also have an Arabic page under /ar/components/<slug>/. */
+export const arabicCategories = categories.filter((c) => c.ar);
 
 export const categoryBySlug = (slug: string) => categories.find((c) => c.slug === slug);
 

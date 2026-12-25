@@ -1803,6 +1803,8 @@ export const InputMask = forwardRef<HTMLInputElement, InputMaskProps>(function I
 
 export interface InputOtpProps {
   length?: number;
+  /** 'underline' drops the boxes and keeps one rule per character. */
+  variant?: 'boxed' | 'underline';
   value?: string;
   defaultValue?: string;
   onChange?: (value: string) => void;
@@ -1857,6 +1859,7 @@ const DEFAULT_OTP_LABELS: InputOtpLabels = {
  */
 export function InputOtp({
   length = 4,
+  variant = 'boxed',
   value,
   defaultValue = '',
   onChange,
@@ -2049,7 +2052,7 @@ export function InputOtp({
   }
 
   return (
-    <div className={cx('pl-field pl-otp-field', error && 'pl-field--error', className)}>
+    <div className={cx('pl-field pl-otp-field', variant === 'underline' && 'pl-otp-field--underline', error && 'pl-field--error', className)}>
       {label && (
         <span id={labelId} className="pl-label">
           {label}
@@ -2143,6 +2146,9 @@ export interface PasswordProps extends Omit<InputHTMLAttributes<HTMLInputElement
   strengthPrefix?: string;
   showLabel?: string;
   requirementsLabel?: string;
+  /** Read out after each rule. */
+  metLabel?: string;
+  notMetLabel?: string;
   mediumRegex?: RegExp;
   strongRegex?: RegExp;
 }
@@ -2169,6 +2175,8 @@ export const Password = forwardRef<HTMLInputElement, PasswordProps>(function Pas
     strengthPrefix = 'Strength:',
     showLabel = 'Show password',
     requirementsLabel = 'Password requirements',
+    metLabel = 'met',
+    notMetLabel = 'not met',
     mediumRegex,
     strongRegex,
     value,
@@ -2248,7 +2256,7 @@ export const Password = forwardRef<HTMLInputElement, PasswordProps>(function Pas
                   {met ? '✓' : '○'}
                 </span>
                 {r.label}
-                <span className="pl-sr-only">{met ? ' (met)' : ' (not met)'}</span>
+                <span className="pl-sr-only">{` (${met ? metLabel : notMetLabel})`}</span>
               </li>
             );
           })}

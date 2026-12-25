@@ -661,6 +661,8 @@ export interface ChartLabels {
   other: string;
   total: string;
   percent: string;
+  /** What a screen reader calls the plot (aria-roledescription). */
+  chart: string;
 }
 
 export const defaultChartLabels: ChartLabels = {
@@ -674,6 +676,7 @@ export const defaultChartLabels: ChartLabels = {
   other: 'Other',
   total: 'Total',
   percent: 'Share',
+  chart: 'chart',
 };
 
 export interface ChartContextValue {
@@ -1186,7 +1189,7 @@ export function ChartPlot({ points, navigation = 'x', hoverRadius = 64, classNam
     <div
       className={cx('pl-chart__plot', className)}
       role="group"
-      aria-roledescription="chart"
+      aria-roledescription={labels.chart}
       aria-labelledby={titleId || undefined}
       aria-describedby={describedBy}
       tabIndex={0}

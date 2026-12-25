@@ -4,17 +4,20 @@ import type { DocEntry } from '../data/docs/types';
 
 interface Props {
   entry: DocEntry;
+  lang?: 'en' | 'ar';
 }
 
-const { entry } = Astro.props;
+const { lang = 'en' } = Astro.props;
+const ar = lang === 'ar';
+const entry: DocEntry = ar && Astro.props.entry.ar ? { ...Astro.props.entry, ...Astro.props.entry.ar } : Astro.props.entry;
 const headingId = `h-${entry.id}`;
 const hasDemo = entry.demo !== 'none';
 ---
 
 <section class="doc" id={entry.id} aria-labelledby={headingId}>
   <h2 id={headingId} class="doc__title">
-    {entry.name}
-    <a class="doc__anchor" href={`#${entry.id}`}><span aria-hidden="true">#</span><span class="pl-sr-only">Link to {entry.name}</span></a>
+    <bdi>{entry.name}</bdi>
+    <a class="doc__anchor" href={`#${entry.id}`}><span aria-hidden="true">#</span><span class="pl-sr-only">{ar ? 'رابط إلى' : 'Link to'} {entry.name}</span></a>
   </h2>
   <p class="doc__desc">{entry.description}</p>
   {entry.note && <p class="muted doc__note">{entry.note}</p>}
@@ -29,18 +32,18 @@ const hasDemo = entry.demo !== 'none';
 
   <div class="doc__meta">
     <div>
-      <h3>Props</h3>
-      <div class="table-scroll" role="region" aria-label={`${entry.name} props`} tabindex="0">
+      <h3>{ar ? 'الخصائص' : 'Props'}</h3>
+      <div class="table-scroll" role="region" aria-label={ar ? `خصائص ${entry.name}` : `${entry.name} props`} tabindex="0">
         <table class="props-table">
           <thead>
-            <tr><th scope="col">Prop</th><th scope="col">Type</th><th scope="col">Description</th></tr>
+            <tr><th scope="col">{ar ? 'الخاصية' : 'Prop'}</th><th scope="col">{ar ? 'النوع' : 'Type'}</th><th scope="col">{ar ? 'الوصف' : 'Description'}</th></tr>
           </thead>
           <tbody>
             {
               entry.props.map(([name, type, desc]) => (
                 <tr>
-                  <th scope="row"><code>{name}</code></th>
-                  <td><code class="type">{type}</code></td>
+                  <th scope="row"><code dir="ltr">{name}</code></th>
+                  <td><code class="type" dir="ltr">{type}</code></td>
                   <td>{desc}</td>
                 </tr>
               ))
@@ -50,13 +53,13 @@ const hasDemo = entry.demo !== 'none';
       </div>
     </div>
     <div>
-      <h3>Accessibility</h3>
+      <h3>{ar ? 'إمكانية الوصول' : 'Accessibility'}</h3>
       {
         entry.keys && entry.keys.length > 0 && (
           <table class="keys-table">
-            <caption class="pl-sr-only">{entry.name} keyboard support</caption>
+            <caption class="pl-sr-only">{ar ? `لوحة المفاتيح في ${entry.name}` : `${entry.name} keyboard support`}</caption>
             <thead>
-              <tr><th scope="col">Key</th><th scope="col">Action</th></tr>
+              <tr><th scope="col">{ar ? 'المفتاح' : 'Key'}</th><th scope="col">{ar ? 'الفعل' : 'Action'}</th></tr>
             </thead>
             <tbody>
               {entry.keys.map(([key, action]) => (
@@ -73,6 +76,6 @@ const hasDemo = entry.demo !== 'none';
     </div>
   </div>
 
-  <h3 class="pl-sr-only">Code</h3>
-  <CodeTabs label={entry.name} code={entry.code} />
+  <h3 class="pl-sr-only">{ar ? 'الكود' : 'Code'}</h3>
+  <CodeTabs label={entry.name} code={entry.code} lang={lang} />
 </section>

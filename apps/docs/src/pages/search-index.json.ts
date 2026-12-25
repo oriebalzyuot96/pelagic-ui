@@ -1,6 +1,6 @@
 // Search index for the ⌘K command palette, generated at build time and fetched on first open.
 import type { APIRoute } from 'astro';
-import { categories } from '../data/catalog';
+import { arabicCategories, categories } from '../data/catalog';
 import { packages } from '../data/packages';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -11,6 +11,7 @@ export const GET: APIRoute = () => {
     { t: 'Home', ta: 'الرئيسية', u: '/', d: 'Overview, live showcase and every package', da: 'نظرة عامة ومعاينة حية وكل الحزم' },
     { t: 'Home (Arabic)', ta: 'الصفحة الرئيسية بالعربية', u: '/ar/', d: 'العربية', da: 'العربية' },
     { t: 'Components', ta: 'المكونات', u: '/components/', d: 'Every component, grouped by category', da: 'كل المكونات مصنّفة' },
+    { t: 'Components (Arabic)', ta: 'المكونات بالعربية', u: '/ar/components/', d: 'العربية', da: `${arabicCategories.length} فئات مشروحة بالعربية` },
     { t: 'Packages', ta: 'الحزم', u: '/packages/', d: 'Install, imports, exports and sizes', da: 'التثبيت والاستيراد والتصدير والأحجام' },
     { t: 'Packages (Arabic)', ta: 'الحزم', u: '/ar/packages/', d: 'العربية', da: 'العربية' },
     { t: 'Get started', ta: 'ابدأ', u: '/getting-started/', d: 'Install and use your first component', da: 'ثبّت واستخدم أول مكوّن' },
@@ -20,10 +21,10 @@ export const GET: APIRoute = () => {
     { t: 'Pelagic Space', ta: 'بيلاجيك سبيس', u: '/space/', d: 'Drag-and-drop page builder', da: 'منشئ صفحات بالسحب والإفلات' },
   ].map((p) => ({ g: 'page', ...p, u: `${base}${p.u}` }));
 
-  const cats = categories.map((c) => ({ g: 'category', t: c.h1, u: `${base}/components/${c.slug}/`, d: `${c.entries.length} components`, s: c.slug }));
+  const cats = categories.map((c) => ({ g: 'category', t: c.h1, u: `${base}/components/${c.slug}/`, d: `${c.entries.length} components`, s: c.slug, ...(c.ar && { ta: c.ar.h1, ua: `${base}/ar/components/${c.slug}/`, da: `${c.entries.length} مكوّناً` }) }));
 
   const comps = categories.flatMap((c) =>
-    c.entries.map((e) => ({ g: 'component', t: e.name, u: `${base}/components/${c.slug}/#${e.id}`, d: clip(e.description), c: c.nav, s: c.slug })),
+    c.entries.map((e) => ({ g: 'component', t: e.name, u: `${base}/components/${c.slug}/#${e.id}`, d: clip(e.description), c: c.nav, s: c.slug, ...(e.ar && { ua: `${base}/ar/components/${c.slug}/#${e.id}`, da: clip(e.ar.description) }) })),
   );
 
   const pkgs = packages.map((p) => ({

@@ -30,7 +30,8 @@ const MODES = ['light', 'dark', 'hc'];
 const ACCENTS = ['violet', 'teal', 'indigo', 'rose', 'amber', 'emerald', 'slate', 'ocean', 'coral'];
 const VIEWPORT = { width: 1280, height: 900 };
 // Pages that must be in the sitemap (and so in every check below), whatever else it lists.
-const REQUIRED_PAGES = ['', 'ar/', 'packages/', 'ar/packages/', 'components/', 'themes/', 'accessibility-modes/', 'space/'];
+const REQUIRED_PAGES = ['', 'ar/', 'packages/', 'ar/packages/', 'components/', 'themes/', 'accessibility-modes/', 'space/',
+  ...['', 'ar/'].flatMap((l) => ['buttons', 'fields', 'widgets', 'cards', 'frames', 'backgrounds'].map((c) => `${l}components/${c}/`))];
 
 let server;
 let browser;

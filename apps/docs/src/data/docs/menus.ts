@@ -150,6 +150,8 @@ export const menus: CategoryDoc = {
         ['model', 'MenuItem[]', 'Items; icon is required, label is the accessible name.'],
         ['position', "'bottom' | 'top' | 'start' | 'end'", 'Edge.'],
         ['magnification', 'boolean', 'Enlarge hovered / focused items (off under reduced motion).'],
+        ['active', 'string', 'Key (or label) of the current app: gets a dot and aria-current.'],
+        ['showLabels', 'boolean', 'Show the names under the icons, like a tab bar.'],
       ],
       keys: [
         ['Tab', 'Move between items'],

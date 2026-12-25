@@ -56,6 +56,7 @@ export const forms: CategoryDoc = {
         ['label', 'string', 'Visible label.'],
         ['hint / error', 'string', 'Helper or error message.'],
         ['rows', 'number', 'Initial visible rows.'],
+        ['showCount / remainingLabel', 'boolean / string', 'Live character count; with maxLength the last 20 are announced, e.g. "{n} characters left" (React).'],
       ],
       keys: [['Tab', 'Moves focus; Enter inserts a new line']],
       code: {

@@ -18,6 +18,8 @@ export interface DocEntry {
   demo?: 'react' | 'three' | 'none';
   /** Optional short note under the description. */
   note?: string;
+  /** Arabic text for the /ar/components/ pages. Code and types are shared. */
+  ar?: Pick<DocEntry, 'description' | 'props' | 'keys' | 'a11y' | 'note'>;
 }
 
 export interface CategoryDoc {
@@ -34,5 +36,7 @@ export interface CategoryDoc {
   icon: string;
   /** Optional highlighted tip shown under the intro. */
   callout?: string;
+  /** Arabic page text. Categories without it only have an English page. */
+  ar?: Pick<CategoryDoc, 'nav' | 'title' | 'h1' | 'description' | 'intro' | 'callout'>;
   entries: DocEntry[];
 }

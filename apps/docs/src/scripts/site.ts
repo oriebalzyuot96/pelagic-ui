@@ -371,7 +371,7 @@ if (palette) {
   }
 
   const order: Item['g'][] = ['page', 'package', 'category', 'component'];
-  const limit: Record<Item['g'], number> = { page: 6, package: 12, category: 11, component: 14 };
+  const limit: Record<Item['g'], number> = { page: 6, package: 12, category: 17, component: 14 };
 
   function render() {
     const q = norm(input.value.trim());
